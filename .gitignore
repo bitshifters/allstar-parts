@@ -1,0 +1,5 @@
+build/
+\!Donut/
+\!Space/
+*.pyc
+__pycache__/

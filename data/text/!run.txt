@@ -1,0 +1,23 @@
+|
+Set RISCOS$version 3.5
+RMEnsure UtilityModule 3.5 Set RISCOS$version 3.1
+If "<RISCOS$version>"<>"3.1" Then Error This will only run on Archimedes computers, not RiscPC or later.
+|
+Set CPU$Type ARM3
+RMEnsure Arm3Support 0.0 Set CPU$Type ARM2
+|
+RMLOAD <Obey$Dir>.MemAlloc { > null: }
+RMLOAD <Obey$Dir>.QTM149rm48 { > null: }
+RMLOAD <Obey$Dir>.RasterM38 { > null: }
+|
+ScreenSize 384K
+FontSize 0K
+SpriteSize 0K
+wimpslot -min 1250K
+|
+Load <Obey$Dir>.!RunImage 10000
+Go 10000
+|
+RMKILL RasterMan
+RMKILL QTMTracker
+RMKILL MemAlloc

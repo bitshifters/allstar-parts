@@ -1,0 +1,39 @@
+; ============================================================================
+; Library module config header (include at start).
+; ============================================================================
+
+; TODO: Allow configuration of more than one screen mode for code gen etc.?
+
+.equ LibConfig_ShowInitProgress,        0
+
+.equ LibConfig_IncludeMem,              1
+.equ LibConfig_IncludeSqrt,             _DEMO_PART==_PART_DONUT
+.equ LibConfig_IncludeTriangle,         _DEMO_PART==_PART_DONUT
+.equ LibConfig_IncludeDivide,           _DEMO_PART==_PART_DONUT
+.equ LibConfig_IncludeVector,           _DEMO_PART==_PART_DONUT
+.equ LibConfig_IncludeMatrix,           _DEMO_PART==_PART_DONUT
+.equ LibConfig_IncludeMathVar,          1
+
+.equ LibConfig_IncludeSine,             (LibConfig_IncludeMatrix || 1)
+.equ LibConfig_IncludeSpanGen,          (LibConfig_IncludeTriangle)       ; Required for triangle.
+
+
+; ============================================================================
+
+.equ LibDivide_UseRecipTable,           (LibConfig_IncludeDivide && 1)
+
+.equ LibSpanGen_MaxSpan,                Screen_Width
+.equ LibSpanGen_MultiWord,              4                                       ; Use 1, 2 or 4 words.
+
+
+
+.equ LibSqrt_MakeSqrtTable,             (LibConfig_IncludeSqrt && _SMALL_EXE)
+.equ LibSine_MakeSinusTable,            (LibConfig_IncludeSine && _SMALL_EXE)
+
+.equ LibDivide_Reciprocal_t,            16           ; Table entries = 1<<t
+.equ LibDivide_Reciprocal_m,            9            ; Max value = 1<<m
+.equ LibDivide_Reciprocal_s,            LibDivide_Reciprocal_t-LibDivide_Reciprocal_m    ; Table is (1<<16+s)/(x<<s)
+.equ LibDivide_Reciprocal_TableSize,    1<<LibDivide_Reciprocal_t
+
+
+; ============================================================================
